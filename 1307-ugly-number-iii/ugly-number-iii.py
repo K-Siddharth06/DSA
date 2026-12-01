@@ -9,7 +9,7 @@ class Solution(object):
         ac = a * c // gcd(a, c)
         bc = b * c // gcd(b, c)
         abc = ab * c // gcd(ab, c)
-        lo, hi = 1, 2 * 10**9
+        lo, hi = 1, n * min(a, b, c)
         while lo < hi:
             mid = (lo + hi) // 2
             cnt = (mid // a + mid // b + mid // c
