@@ -7,16 +7,21 @@ class Solution(object):
             else:
                 allowed[old] = set([new])
 
-        n, m = len(s), len(sub)
-        empty = set()
-        for i in range(n - m + 1):
-            ok = True
-            for j in range(m):
-                a = sub[j]
-                b = s[i + j]
-                if a != b and b not in allowed.get(a, empty):
-                    ok = False
-                    break
-            if ok:
+        pos = {}
+        for j, ch in enumerate(sub):
+            pos[ch] = pos.get(ch, 0) | (1 << j)
+
+        mask = {}
+        for ch, p in pos.items():
+            mask[ch] = mask.get(ch, 0) | p
+            if ch in allowed:
+                for b in allowed[ch]:
+                    mask[b] = mask.get(b, 0) | p
+
+        goal = 1 << (len(sub) - 1)
+        d = 0
+        for c in s:
+            d = ((d << 1) | 1) & mask.get(c, 0)
+            if d & goal:
                 return True
         return False
