@@ -3,22 +3,15 @@ class Solution(object):
         stack = []
         for ch in tokens:
             if ch == '+' or ch == '-' or ch == '*' or ch == '/':
-                temp = []
-                temp.append(stack.pop())
-                temp.append(stack.pop())
-                a = temp.pop()
-                b = temp.pop()
+                b = stack.pop()
                 if ch == '+':
-                    stack.append(a + b)
+                    stack[-1] += b
                 elif ch == '-':
-                    stack.append(a - b)
+                    stack[-1] -= b
                 elif ch == '*':
-                    stack.append(a * b)
+                    stack[-1] *= b
                 else:
-                    q = abs(a) // abs(b)
-                    if (a < 0) != (b < 0):
-                        q = -q
-                    stack.append(q)
+                    stack[-1] = int(stack[-1] / float(b))
             else:
                 stack.append(int(ch))
         return stack[0]
