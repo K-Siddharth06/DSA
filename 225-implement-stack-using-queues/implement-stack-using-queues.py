@@ -6,15 +6,16 @@ class MyStack(object):
         
 
     def push(self, x):
+        """
+        :type x: int
+        :rtype: None
+        """
         q=self.q
         q.append(x)
         for i in range(len(q)-self.head-1):
             q.append(q[self.head])
             self.head+=1
-        """
-        :type x: int
-        :rtype: None
-        """
+
         
 
     def pop(self):
@@ -24,7 +25,6 @@ class MyStack(object):
         x=self.q[self.head]
         self.head+=1
         return x
-        
 
     def top(self):
         """
