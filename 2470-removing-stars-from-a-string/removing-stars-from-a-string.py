@@ -1,11 +1,10 @@
 class Solution(object):
     def removeStars(self, s):
-        stack = ""
-
+        stack=""
         for ch in s:
-            if ch == '*':
-                stack = stack[:-1]
+            if ch=='*':
+                stack=stack[:-1]
             else:
-                stack += ch
-
+                stack+=ch
         return stack
+            
