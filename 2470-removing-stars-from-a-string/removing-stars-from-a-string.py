@@ -7,4 +7,3 @@ class Solution(object):
             else:
                 stack+=ch
         return stack
-            
