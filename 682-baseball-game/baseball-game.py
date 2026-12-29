@@ -2,16 +2,15 @@ class Solution(object):
     def calPoints(self, operations):
         stack=[]
         sum1=0
-        for char in operations:
-            if char=='+':
+        for ch in operations:
+            if ch=='+':
                 stack.append(int(stack[-1])+int(stack[-2]))
-            elif char=='D':
+            elif ch=='D':
                 stack.append(int(stack[-1])*2)
-            elif char=='C':
+            elif ch=='C':
                 stack.pop()
             else:
-                stack.append(char)
+                stack.append(ch)
         for i in stack:
             sum1+=int(i)
-        return int(sum1)
-            
+        return sum1
