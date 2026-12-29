@@ -10,6 +10,7 @@ class RecentCounter(object):
             self.queue.pop(0)
         return len(self.queue)
         
+        
       
         
 
