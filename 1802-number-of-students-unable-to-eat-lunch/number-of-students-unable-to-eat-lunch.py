@@ -7,10 +7,8 @@ class Solution(object):
         i=0
         while i<n:
             sand=sandwiches[i]
-
             if count[sand]==0:
                 return n-i
-            count[sand]=count[sand]-1
+            count[sand]-=1
             i=i+1
         return 0
-        
